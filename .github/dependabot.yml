@@ -1,0 +1,29 @@
+# Dependabot version updates.
+#
+# cooldown: Dependabot proposes a new release only once it has been public for
+# 7 days. Most malicious releases (a hijacked maintainer account publishing a
+# poisoned version) are found and pulled from the registry within that window.
+# Security updates, once switched on in the repo settings, are not delayed by
+# the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
