@@ -147,8 +147,16 @@ test("rejects a hidden or unreviewed install script", () => {
   }, /right declares an install script and is not in REVIEWED_INSTALL_SCRIPTS/);
 });
 
-test("rejects platform fields the package does not declare", () => {
+test("rejects platform fields that differ from the package's", () => {
   rejects((p) => (p.lock.packages["node_modules/right"].engines = { node: ">=99" }), /right lockfile engines differs/);
+  rejects((p) => (p.installed["node_modules/right"].os = ["darwin"]), /right lockfile os differs/);
+  rejects((p) => (p.installed["node_modules/right"].cpu = ["arm64"]), /right lockfile cpu differs/);
+  rejects((p) => (p.lock.packages["node_modules/right"].libc = ["musl"]), /right lockfile libc differs/);
+});
+
+test("accepts a libc the lockfile does not record", () => {
+  const { status, output } = check((p) => (p.installed["node_modules/right"].libc = ["glibc"]));
+  assert.equal(status, 0, output);
 });
 
 test("rejects a package that is not installed", () => {

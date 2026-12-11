@@ -174,9 +174,12 @@ for (const [path, meta] of entries) {
     problems.push(`${path} is ${pkg.name}@${pkg.version}, not what the lockfile says`);
   }
   if (edgesOf(meta) !== edgesOf(pkg)) problems.push(`${path} lockfile dependencies differ from the package's`);
-  // npm skips an optional package these rule out.
+  // npm skips an optional package these rule out, so an entry that drops one
+  // would install it where it does not belong. Older npm releases never record
+  // libc (npm then installs every libc build), so only a recorded libc counts.
   for (const field of ["os", "cpu", "libc", "engines"]) {
-    if (meta[field] && canonical(meta[field]) !== canonical(pkg[field])) {
+    const recorded = field !== "libc" || meta.libc;
+    if (recorded && canonical(meta[field]) !== canonical(pkg[field])) {
       problems.push(`${path} lockfile ${field} differs from the package's`);
     }
   }
