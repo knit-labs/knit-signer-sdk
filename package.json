@@ -57,7 +57,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@keystonehq/bc-ur-registry": "^0.7.1",
+    "@keystonehq/bc-ur-registry": "^0.8.1",
     "@ngraveio/bc-ur": "^1.1.13",
     "@safe-global/protocol-kit": "^7.1.0",
     "buffer": "^6.0.3",
