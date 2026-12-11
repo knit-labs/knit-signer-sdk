@@ -70,10 +70,11 @@ jobs:
           node-version: '22.x'
           cache: 'npm'
       - run: npm ci --ignore-scripts
-      # Lockfile sources and install scripts, then the registry signature on
-      # every installed package (npm audit signatures).
+      # The lockfile check and its tampering tests (see the scripts), then the
+      # registry signature on every installed package (npm audit signatures).
       - name: Supply-chain checks
         run: |
+          node --test .github/scripts/check-lockfile.test.mjs
           node .github/scripts/check-lockfile.mjs
           npm audit signatures
       - name: npm audit (production deps only, moderate+)
